@@ -1,0 +1,77 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Livre {
+  - id : long
+  - isbn : String
+  - titre : String
+  - auteur : String
+  - anneePublication : int
+  - genre : String
+  - conditionsConservation : ConditionsConservation
+}
+
+class Exemplaire {
+  - id : long
+  - codeBarres : String
+  - etat : EtatExemplaire
+  - disponible : boolean
+}
+
+class Membre {
+  - id : long
+  - numeroAdherent : String
+  - nomComplet : String
+  - email : String
+  - actif : boolean
+}
+
+class Emprunt {
+  - id : long
+  - dateEmprunt : LocalDate
+  - dateEcheance : LocalDate
+  - dateRetour : LocalDate
+  - statut : StatutEmprunt
+}
+
+class Amende {
+  - id : long
+  - empruntId : long
+  - montant : BigDecimal
+  - payee : boolean
+  - motif : String
+}
+
+class Caisse {
+  - id : long
+  - solde : BigDecimal
+  - totalEncaissements : BigDecimal
+}
+
+class Catalogue
+class Stock
+class Vehicule {
+  - id : long
+  - immatriculation : String
+  - modele : String
+  - capaciteCaisses : int
+  - disponible : boolean
+}
+
+class ConditionsConservation {
+  - temperatureMin : double
+  - temperatureMax : double
+  - humiditeMin : double
+  - humiditeMax : double
+  + estCompatible(temperature, humidite) : boolean
+}
+
+Catalogue *-- "0..*" Livre
+Stock *-- "0..*" Exemplaire
+Livre "1" *-- "1..*" Exemplaire
+Livre "1" *-- "1" ConditionsConservation
+Membre "1" -- "0..*" Emprunt
+Exemplaire "1" -- "0..1" Emprunt : actif
+Emprunt "1" --> "0..1" Amende
+Caisse "1" --> "0..*" Amende : paiements
+@enduml
